@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Vacancies</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .job-card { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .job-card img { max-width: 200px; height: auto; }
+        .job-card h3 { margin-top: 0; }
+        .add-button { background: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-bottom: 20px; }
+        .add-button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Job Vacancies</h2>
+        <a href="{% url 'post_job' %}" class="add-button">Post New Job</a>
+
+        {% for job in jobs %}
+            <div class="job-card">
+                {% if job.image %}
+                    <img src="{{ job.image.url }}" alt="{{ job.company }}">
+                {% endif %}
+                <h3>{{ job.title }}</h3>
+                <p><strong>Company:</strong> {{ job.company }}</p>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                {% if job.salary_range %}
+                    <p><strong>Salary:</strong> {{ job.salary_range }}</p>
+                {% endif %}
+                <p><strong>Description:</strong></p>
+                <p>{{ job.description }}</p>
+                <p><strong>Requirements:</strong></p>
+                <p>{{ job.requirements }}</p>
+                <p><strong>Contact:</strong> {{ job.contact_email }}
+                {% if job.contact_phone %} | {{ job.contact_phone }}{% endif %}</p>
+                {% if job.application_deadline %}
+                    <p><strong>Application Deadline:</strong> {{ job.application_deadline|date:"M d, Y" }}</p>
+                {% endif %}
+                <p><em>Posted on: {{ job.created_at|date:"M d, Y" }}</em></p>
+            </div>
+        {% empty %}
+            <p>No job vacancies posted yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
